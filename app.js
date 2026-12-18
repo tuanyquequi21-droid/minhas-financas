@@ -260,14 +260,24 @@ function exibirDetalhesDia(date){setTexto('modalDiaTitulo','Vencimentos de '+dat
 function fecharModalDia(){fecharModal('modalDetalhesDia');}
 function desenharGrafico(data){
  const canvas=$('meuGrafico');if(!canvas)return;
+ const labels=Object.keys(data),values=Object.values(data),total=values.reduce((s,v)=>s+Number(v||0),0);
+ let fallback=$('graficoAlternativo');
  if(typeof Chart==='undefined'){
-  canvas.hidden=true;let fallback=$('graficoAlternativo');if(!fallback){fallback=document.createElement('div');fallback.id='graficoAlternativo';canvas.parentElement.appendChild(fallback);}
-  const total=Object.values(data).reduce((s,v)=>s+v,0),colors=['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#ec4899'];let cumulative=0;
-  const segments=Object.entries(data).map(([c,v],i)=>{const from=cumulative;cumulative+=total?v/total*100:0;return `${colors[i%colors.length]} ${from}% ${cumulative}%`;});
-  fallback.innerHTML=total?`<div class="offline-chart"><div class="donut" style="background:conic-gradient(${segments.join(',')})"><div><small class="muted">Previsto</small><strong>${moeda(total)}</strong></div></div><div>${Object.entries(data).map(([c,v],i)=>`<div class="chart-legend"><i style="background:${colors[i%colors.length]}"></i><span>${escaparHtml(c)}</span><strong>${moeda(v)}</strong></div>`).join('')}</div></div>`:'<p class="empty-state">Sem despesas neste mês.</p>';return;
+  canvas.hidden=true;
+  if(!fallback){fallback=document.createElement('div');fallback.id='graficoAlternativo';canvas.parentElement.appendChild(fallback);}
+  fallback.innerHTML=labels.length?'<div class="chart-fallback-bars">'+labels.map((label,i)=>{const pct=total?values[i]/Math.max(...values,1)*100:0;return '<div class="chart-fallback-row"><span>'+escaparHtml(label)+'</span><div class="chart-fallback-track"><i style="width:'+pct+'%"></i></div><strong>'+moeda(values[i])+'</strong></div>';}).join('')+'</div>':'<p class="empty-state">Sem despesas neste mês.</p>';
+  return;
  }
+ canvas.hidden=false;if(fallback)fallback.remove();
  if(meuGrafico)meuGrafico.destroy();
- meuGrafico=new Chart(canvas.getContext('2d'),{type:'doughnut',data:{labels:Object.keys(data),datasets:[{data:Object.values(data),backgroundColor:['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#ec4899']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:document.body.classList.contains('light-theme')?'#0f172a':'#f8fafc'}}}}});
+ const ink=document.body.classList.contains('light-theme')?'#334155':'#cbd5e1';
+ meuGrafico=new Chart(canvas.getContext('2d'),{
+  data:{labels,datasets:[
+   {type:'bar',label:'Despesas',data:values,backgroundColor:'rgba(59,130,246,.72)',borderColor:'#3b82f6',borderWidth:1,borderRadius:6,maxBarThickness:42},
+   {type:'line',label:'Linha de valores',data:values,borderColor:'#f59e0b',backgroundColor:'#f59e0b',pointRadius:4,pointHoverRadius:6,borderWidth:2,tension:.25}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,resizeDelay:150,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{color:ink,usePointStyle:true,boxWidth:10}},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+moeda(ctx.parsed.y)}}},scales:{x:{ticks:{color:ink,autoSkip:false,maxRotation:35,minRotation:0},grid:{display:false}},y:{beginAtZero:true,ticks:{color:ink,callback:v=>moeda(v)},grid:{color:document.body.classList.contains('light-theme')?'rgba(15,23,42,.08)':'rgba(255,255,255,.08)'}}}}
+ });
 }
 function aplicarTemaSalvo(){try{if(localStorage.getItem('tema_pref')==='light')document.body.classList.add('light-theme');}catch{}setTexto('btnTema',document.body.classList.contains('light-theme')?'☀️ Claro':'🌙 Escuro');}
 function alternarTema(){const light=document.body.classList.toggle('light-theme');try{localStorage.setItem('tema_pref',light?'light':'dark');}catch{}setTexto('btnTema',light?'☀️ Claro':'🌙 Escuro');if(usuarioLogado)renderizarDados();}

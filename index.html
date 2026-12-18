@@ -79,6 +79,7 @@
         </a>
         <a href="#" class="nav-item" onclick="navegarPara('planejamento')"><span class="nav-icon">🎯</span> Planejamento</a>
         <a href="#" class="nav-item" onclick="navegarPara('configuracoes')"><span class="nav-icon">⚙️</span> Ajustes e Dados</a>
+        <a href="#" id="navUsuarios" class="nav-item" onclick="navegarPara('usuarios')" hidden><span class="nav-icon">👥</span> Gerenciar usuários</a>
       </nav>
     </aside>
 
@@ -313,6 +314,20 @@
  <div class="card margin-top"><h3>Backup e exportação</h3><p class="muted help-line">O CSV abre em planilhas. O JSON preserva os dados e serve como cópia de segurança para conferência ou recuperação técnica.</p><button class="btn btn-secondary" onclick="exportarCSV('todos')">Exportar todos em CSV</button> <button class="btn btn-secondary" onclick="exportarBackup()">Baixar backup JSON</button></div>
  <div class="card margin-top"><h3>Lixeira</h3><p class="muted help-line">Exclusões ficam guardadas e podem ser restauradas. Uma parcela excluída não é gerada novamente automaticamente.</p><div id="listaLixeira"></div></div>
  <div class="card margin-top"><h3>Como funciona</h3><p class="muted help-line">Pago/Recebido: apenas este lançamento. Quitado: a dívida inteira foi encerrada. Conta fixa: continua nos meses seguintes até você encerrar a recorrência. O mês da saída de dinheiro vem da data real do pagamento; a lista de contas usa o vencimento.</p></div>
+ </section>
+ <section id="pageUsuarios" class="page-content">
+   <div class="page-title-row"><div><h2>👥 Gerenciar usuários</h2><p class="muted">Cadastre pessoas da família e envie um convite para criarem a própria senha.</p></div></div>
+   <div class="card max-width-form">
+     <h3>Novo usuário</h3>
+     <p class="muted help-line">Preencha os dados. A pessoa receberá um e-mail para confirmar o acesso e definir a senha. O cadastro não compartilha automaticamente seus lançamentos.</p>
+     <form id="formNovoUsuario" onsubmit="criarUsuario(event)">
+       <div class="form-group"><label for="novoUsuarioNome">Nome de exibição</label><input id="novoUsuarioNome" type="text" maxlength="80" value="Da Família" required></div>
+       <div class="form-group"><label for="novoUsuarioEmail">E-mail</label><input id="novoUsuarioEmail" type="email" maxlength="254" value="Tuanyquequi21@gmail.com" required></div>
+       <button id="btnCriarUsuario" class="btn btn-primary btn-block" type="submit">Enviar convite</button>
+     </form>
+     <div id="resultadoNovoUsuario" class="notice margin-top" role="status" hidden></div>
+   </div>
+   <div class="card margin-top"><h3>Como funciona</h3><p class="muted help-line">Cada pessoa terá seu próprio login. Para manter o histórico original intacto, a cópia das contas e dos lançamentos será uma etapa separada, feita sem apagar os dados de Tuany.</p></div>
  </section>
     </main>
   </div>

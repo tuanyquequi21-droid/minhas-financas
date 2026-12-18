@@ -56,6 +56,38 @@ function alternarCamposParcela(){
  setTexto('ajudaRecorrencia',tipoSelecionado==='entrada'?'A entrada será registrada somente neste mês. Marque como Recebido quando o dinheiro entrar.':value==='parcelado'?'O valor total será dividido entre as parcelas. Cada mês terá um pagamento independente.':value==='fixo'?'A conta será prevista mensalmente, sem prazo final, até você encerrar a recorrência.':'Um único lançamento na data informada.');
 }
 function selecionarTipo(tipo){tipoSelecionado=tipo;$('btnEntrada').classList.toggle('active',tipo==='entrada');$('btnSaida').classList.toggle('active',tipo==='saida');$('recorrencia').disabled=tipo==='entrada';if(tipo==='entrada')$('recorrencia').value='unico';alternarCamposParcela();}
+function mostrarFeedbackAuth(message,error=false){
+ const box=$('authFeedback');box.textContent=message;box.hidden=false;box.classList.toggle('error',error);
+}
+async function solicitarRedefinicaoSenha(){
+ if(!sb)return mostrarFeedbackAuth('Serviço de autenticação indisponível. Tente novamente mais tarde.',true);
+ const raw=$('loginUsername').value.trim().toLowerCase();
+ if(!raw)return mostrarFeedbackAuth('Informe o e-mail da conta no campo acima para receber o link de redefinição.',true);
+ const email=raw.includes('@')?raw:`${raw}@sistema.local`;
+ const button=document.querySelector('#formLogin button[type="button"]');button.disabled=true;button.textContent='Enviando…';
+ try{
+  const redirectTo=location.origin+location.pathname;
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo});
+  if(error)throw error;
+  mostrarFeedbackAuth('Se o e-mail estiver cadastrado, você receberá um link para criar uma nova senha. Confira também o spam.');
+ }catch(e){mostrarFeedbackAuth('Não foi possível enviar o link: '+(e.message||'verifique a configuração de autenticação.'),true);}
+ finally{button.disabled=false;button.textContent='Esqueci minha senha';}
+}
+async function salvarNovaSenha(event){
+ event.preventDefault();
+ const password=$('novaSenha').value,confirmation=$('confirmarNovaSenha').value;
+ if(password.length<6)return mostrarFeedbackAuth('A senha precisa ter pelo menos 6 caracteres.',true);
+ if(password!==confirmation)return mostrarFeedbackAuth('As senhas não coincidem.',true);
+ const button=$('#formNovaSenha button[type="submit"]');button.disabled=true;button.textContent='Salvando…';
+ try{
+  const {error}=await sb.auth.updateUser({password});if(error)throw error;
+  await sb.auth.signOut();
+  $('formNovaSenha').hidden=true;$('formLogin').hidden=false;$('loginSenha').value='';
+  $('novaSenha').value='';$('confirmarNovaSenha').value='';
+  mostrarFeedbackAuth('Senha atualizada! Agora entre com o e-mail e a nova senha.');
+ }catch(e){mostrarFeedbackAuth('Não foi possível atualizar a senha: '+(e.message||'tente novamente pelo link recebido.'),true);}
+ finally{button.disabled=false;button.textContent='Salvar nova senha';}
+}
 async function fazerLogin(){
  if(!sb)return avisar('Preencha seu config.js com a URL e a chave pública do Supabase. Consulte o guia incluído.',true);
  const username=$('loginUsername').value.trim().toLowerCase(),password=$('loginSenha').value;
@@ -289,6 +321,15 @@ async function executarDemo(action,a){
 // Inicialização. Uma configuração ausente não impede a demonstração.
 aplicarTemaSalvo();selecionarTipo('entrada');
 if(!demo&&typeof SUPABASE_URL!=='undefined'&&typeof SUPABASE_KEY!=='undefined'&&window.supabase){try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}catch{}}
+if(sb){
+ sb.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY'){
+   $('appSection').style.display='none';$('loginSection').style.display='flex';
+   $('formLogin').hidden=true;$('formNovaSenha').hidden=false;
+   $('authFeedback').hidden=true;$('novaSenha').focus();
+  }
+ });
+}
 if(!demo&&!sb){$('loginSection').appendChild($('mensagemApp'));avisar('Para usar sua conta, configure config.js. Você também pode conhecer o sistema com dados de exemplo.',true);}
 document.querySelectorAll('.nav-item').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>fecharModal(m.id));});

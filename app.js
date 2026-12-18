@@ -66,7 +66,7 @@ async function solicitarRedefinicaoSenha(){
  const email=raw.includes('@')?raw:`${raw}@sistema.local`;
  const button=document.querySelector('#formLogin button[type="button"]');button.disabled=true;button.textContent='Enviando…';
  try{
-  const redirectTo=location.origin+location.pathname;
+  const redirectTo='https://tuanyquequi21-droid.github.io/minhas-financas/';
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo});
   if(error)throw error;
   mostrarFeedbackAuth('Se o e-mail estiver cadastrado, você receberá um link para criar uma nova senha. Confira também o spam.');

@@ -34,7 +34,7 @@ function navegarPara(page){
 }
 async function criarUsuario(event){
  event.preventDefault();
- if(demo||!usuarioLogado||usuarioLogado.id!=='2d5eed69-a107-41ae-a64d-eebdf9844e22')return avisar('Apenas a administradora pode cadastrar usuários.',true);
+ if(demo||!usuarioLogado)return avisar('Entre na sua conta para cadastrar usuários.',true);
  const name=$('novoUsuarioNome').value.trim(),email=$('novoUsuarioEmail').value.trim().toLowerCase(),button=$('btnCriarUsuario'),result=$('resultadoNovoUsuario');
  if(!name||!email)return;
  button.disabled=true;button.textContent='Enviando convite…';result.hidden=true;
@@ -64,7 +64,7 @@ async function fazerLogin(){
 }
 async function iniciarSessao(user,name){
  usuarioLogado=user;usernameAtual=name;$('loginSection').style.display='none';$('appSection').style.display='block';
- $('navUsuarios').hidden=demo||user.id!=='2d5eed69-a107-41ae-a64d-eebdf9844e22';
+ $('navUsuarios').hidden=demo;
  if($('mensagemApp').parentElement===$('loginSection'))document.querySelector('main').prepend($('mensagemApp'));
  setTexto('userDisplayTag',demo?'Demonstração':`@${name}`);
  const mes=hojeISO().slice(0,7);for(const id of ['filtroMesDashboard','contasMes','previsaoMes','orcamentoMes'])$(id).value=mes;

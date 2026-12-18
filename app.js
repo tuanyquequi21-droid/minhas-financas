@@ -26,11 +26,29 @@ function fecharModal(id){$(id).style.display='none';}
 function abrirModal(id){$(id).querySelector('[data-modal-error]')?.remove?.();$(id).style.display='flex';const input=$(id).querySelector('input:not([type=hidden]),select');input?.focus();}
 function toggleMenu(){$('sidebar').classList.toggle('open');$('sidebarOverlay').classList.toggle('active');}
 function navegarPara(page){
- const pages={dashboard:'pageDashboard',novoLancamento:'pageNovoLancamento',contas:'pageContas',parcelas:'pageParcelas',historico:'pageHistorico',planejamento:'pagePlanejamento',configuracoes:'pageConfiguracoes'};
+ const pages={dashboard:'pageDashboard',novoLancamento:'pageNovoLancamento',contas:'pageContas',parcelas:'pageParcelas',historico:'pageHistorico',planejamento:'pagePlanejamento',configuracoes:'pageConfiguracoes',usuarios:'pageUsuarios'};
  document.querySelectorAll('.page-content').forEach(el=>el.classList.toggle('active',el.id===pages[page]));
  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.getAttribute('onclick').includes("'"+page+"'")));
  $('sidebar').classList.remove('open');$('sidebarOverlay').classList.remove('active');
  if(page==='planejamento')renderizarPlanejamento();if(page==='configuracoes')renderizarConfiguracoes();
+}
+async function criarUsuario(event){
+ event.preventDefault();
+ if(demo||!usuarioLogado||usuarioLogado.id!=='2d5eed69-a107-41ae-a64d-eebdf9844e22')return avisar('Apenas a administradora pode cadastrar usuários.',true);
+ const name=$('novoUsuarioNome').value.trim(),email=$('novoUsuarioEmail').value.trim().toLowerCase(),button=$('btnCriarUsuario'),result=$('resultadoNovoUsuario');
+ if(!name||!email)return;
+ button.disabled=true;button.textContent='Enviando convite…';result.hidden=true;
+ try{
+  const {data,error}=await sb.functions.invoke('admin-create-family-user',{body:{name,email}});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  result.textContent=data?.message||'Convite enviado com sucesso.';
+  result.classList.remove('error');result.hidden=false;
+  avisar('Usuário cadastrado. O convite foi enviado para '+email+'.');
+ }catch(e){
+  result.textContent=e.message||'Não foi possível cadastrar o usuário.';
+  result.classList.add('error');result.hidden=false;
+ }finally{button.disabled=false;button.textContent='Enviar convite';}
 }
 function alternarCamposParcela(){
  const value=$('recorrencia').value;$('boxParcelas').style.display=value==='parcelado'?'block':'none';
@@ -46,6 +64,7 @@ async function fazerLogin(){
 }
 async function iniciarSessao(user,name){
  usuarioLogado=user;usernameAtual=name;$('loginSection').style.display='none';$('appSection').style.display='block';
+ $('navUsuarios').hidden=demo||user.id!=='2d5eed69-a107-41ae-a64d-eebdf9844e22';
  if($('mensagemApp').parentElement===$('loginSection'))document.querySelector('main').prepend($('mensagemApp'));
  setTexto('userDisplayTag',demo?'Demonstração':`@${name}`);
  const mes=hojeISO().slice(0,7);for(const id of ['filtroMesDashboard','contasMes','previsaoMes','orcamentoMes'])$(id).value=mes;

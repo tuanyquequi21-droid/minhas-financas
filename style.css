@@ -264,11 +264,29 @@ body {
   .grid-2-col { grid-template-columns: 1fr; }
 }
 
+/* Mantém o gráfico dentro do card, inclusive em telas estreitas. */
+.grid-2-col > .card { min-width: 0; }
 .chart-container {
   position: relative;
-  height: 260px;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 280px;
   margin-top: 15px;
+  overflow: hidden;
 }
+.chart-container canvas {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+}
+.chart-fallback-bars { display: grid; gap: 12px; width: 100%; }
+.chart-fallback-row { display: grid; grid-template-columns: minmax(72px, 1fr) minmax(70px, 2fr) auto; gap: 8px; align-items: center; font-size: .82rem; }
+.chart-fallback-row > span { overflow-wrap: anywhere; }
+.chart-fallback-track { height: 10px; border-radius: 99px; background: var(--bg-input); overflow: hidden; }
+.chart-fallback-track i { display: block; height: 100%; border-radius: inherit; background: #3b82f6; }
 
 /* ================= CALENDÁRIO INTERATIVO ================= */
 .calendar-header {

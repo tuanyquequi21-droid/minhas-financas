@@ -579,3 +579,6 @@ input:focus, select:focus {
 @media(max-width:400px){.filters-grid,.dashboard-grid{grid-template-columns:1fr}.header-right{gap:5px}}
 
 .offline-chart{height:100%;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}.donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}.donut>div{width:125px;height:125px;border-radius:50%;background:var(--bg-card);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}.donut strong{font-size:16px}.chart-legend{display:flex;align-items:center;gap:7px;margin:8px 0;font-size:11px}.chart-legend i{width:9px;height:9px;border-radius:50%}.chart-legend strong{margin-left:auto}#graficoAlternativo{height:100%}
+
+/* Gestão visual de usuários */
+#navUsuarios[hidden]{display:none!important}#resultadoNovoUsuario{margin-top:16px}#resultadoNovoUsuario.error{border-color:var(--danger-color)}

@@ -234,8 +234,21 @@
                   <option value="Transporte">Transporte</option>
                   <option value="Lazer">Lazer</option>
                   <option value="Saúde">Saúde</option>
+
+                  <option value="Educação">Educação</option>
+
+                  <option value="Pessoais">Pessoais</option>
+
+                  <option value="Academia">Academia</option>
+
+                  <option value="Veículo">Veículo</option>
+
+                  <option value="Financiamentos">Financiamentos</option>
+
                   <option value="Salário">Salário</option>
+
                   <option value="Investimentos">Investimentos</option>
+
                   <option value="Outros">Outros</option>
                 </select>
               </div>
@@ -248,6 +261,26 @@
                   <option value="fixo">Mensal / Recorrente Fixo</option>
                 </select>
               </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="responsavel">Responsável</label>
+                <select id="responsavel">
+                  <option value="Família">Família</option><option value="Tuany">Tuany</option><option value="Matheus">Matheus</option>
+                </select>
+              </div>
+              <div class="form-group"><label for="subgrupo">Subcategoria</label><input type="text" id="subgrupo" placeholder="Ex.: Supermercado, Energia, Internet" /></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group"><label for="detalhamento">Detalhamento</label><input type="text" id="detalhamento" placeholder="Ex.: Conta de luz de dezembro" /></div>
+              <div class="form-group"><label for="conta">Conta / origem</label><input type="text" id="conta" placeholder="Ex.: Nubank, Sicredi, Dinheiro" /></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group"><label for="formaPagamento">Forma de pagamento</label>
+                <select id="formaPagamento"><option value="">Não informado</option><option value="Débito">Débito</option><option value="Crédito">Crédito</option><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Transferência">Transferência</option><option value="Boleto">Boleto</option></select>
+              </div>
+              <div class="form-group"><label class="checkbox-label"><input type="checkbox" id="emConjunto" /> Despesa compartilhada</label><small class="muted">Marque quando o gasto for dos dois.</small></div>
             </div>
 
             <div id="boxParcelas" class="form-group" style="display: none;">
@@ -391,8 +424,21 @@
               <option value="Transporte">Transporte</option>
               <option value="Lazer">Lazer</option>
               <option value="Saúde">Saúde</option>
+
+              <option value="Educação">Educação</option>
+
+              <option value="Pessoais">Pessoais</option>
+
+              <option value="Academia">Academia</option>
+
+              <option value="Veículo">Veículo</option>
+
+              <option value="Financiamentos">Financiamentos</option>
+
               <option value="Salário">Salário</option>
+
               <option value="Investimentos">Investimentos</option>
+
               <option value="Outros">Outros</option>
             </select>
           </div>
@@ -406,7 +452,19 @@
           </div>
         </div>
 
-<div class="form-grid-2"><div class="form-group"><label for="editPagamento">Data real do pagamento (se pago)</label><input id="editPagamento" type="date"></div><div class="form-group"><label for="editValorPago">Valor realmente pago (R$)</label><input id="editValorPago" type="number" min="0.01" step="0.01"></div></div><div class="form-group"><label for="editObs">Observações</label><textarea id="editObs" rows="2"></textarea></div>
+<div class="form-grid-2">
+          <div class="form-group"><label for="editResponsavel">Responsável</label><select id="editResponsavel"><option value="Família">Família</option><option value="Tuany">Tuany</option><option value="Matheus">Matheus</option></select></div>
+          <div class="form-group"><label for="editSubgrupo">Subcategoria</label><input id="editSubgrupo" type="text" placeholder="Ex.: Supermercado, Energia"></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label for="editDetalhamento">Detalhamento</label><input id="editDetalhamento" type="text"></div>
+          <div class="form-group"><label for="editConta">Conta / origem</label><input id="editConta" type="text" placeholder="Ex.: Nubank, Sicredi"></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label for="editFormaPagamento">Forma de pagamento</label><select id="editFormaPagamento"><option value="">Não informado</option><option value="Débito">Débito</option><option value="Crédito">Crédito</option><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Transferência">Transferência</option><option value="Boleto">Boleto</option></select></div>
+          <div class="form-group"><label class="checkbox-label"><input type="checkbox" id="editEmConjunto"> Despesa compartilhada</label></div>
+        </div>
+        <div class="form-grid-2"><div class="form-group"><label for="editPagamento">Data real do pagamento (se pago)</label><input id="editPagamento" type="date"></div><div class="form-group"><label for="editValorPago">Valor realmente pago (R$)</label><input id="editValorPago" type="number" min="0.01" step="0.01"></div></div><div class="form-group"><label for="editObs">Observações</label><textarea id="editObs" rows="2"></textarea></div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="fecharModalEdicao()">Cancelar</button>
           <button type="submit" class="btn btn-primary">Salvar Alterações</button>

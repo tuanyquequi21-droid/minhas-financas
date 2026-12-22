@@ -308,20 +308,26 @@ body {
 
 .calendar-days-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
 }
 
 .cal-day {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background-color: var(--bg-input);
   border-radius: 6px;
-  min-height: 52px;
+  min-height: 64px;
   padding: 4px;
   cursor: pointer;
-  transition: transform 0.1s ease, background-color 0.2s;
+  transition: background-color 0.2s;
   display: flex;
   flex-direction: column;
 }
+
 
 .cal-day:hover {
   background-color: rgba(255, 255, 255, 0.1);
@@ -350,6 +356,9 @@ body {
 }
 
 .cal-events {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   margin-top: 2px;
   display: flex;
   flex-direction: column;
@@ -357,13 +366,18 @@ body {
 }
 
 .cal-event-item {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
   font-size: 0.65rem;
+  line-height: 1.25;
   padding: 2px 4px;
   border-radius: 3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 
 .cal-event-item.entrada {
   background-color: rgba(16, 185, 129, 0.2);
@@ -600,3 +614,8 @@ input:focus, select:focus {
 
 /* Gestão visual de usuários */
 #navUsuarios[hidden]{display:none!important}#resultadoNovoUsuario{margin-top:16px}#resultadoNovoUsuario.error{border-color:var(--danger-color)}
+
+/* Evita que descrições longas de lançamentos alarguem as colunas do calendário. */
+.calendar-header,.calendar-grid-header,.calendar-days-grid{min-width:0;}
+.calendar-grid-header>span{min-width:0;overflow:hidden;text-align:center;}
+@media(max-width:520px){.calendar-days-grid{gap:2px}.cal-day{min-height:52px;padding:3px 2px}.cal-event-item{font-size:.58rem;padding:2px;}.cal-day-num{font-size:.7rem}}
